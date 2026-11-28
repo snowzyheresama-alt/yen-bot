@@ -32,14 +32,18 @@ const upload = multer({
 
 app.use(express.json());
 
-// Uptime botları ve Render health check için şifresiz endpoint
+// Uptime botları ve Render health check için şifresiz ana sayfa ve /health
+app.get('/', (req, res) => {
+  res.status(200).send('Bot 7/24 çalışıyor!');
+});
+
 app.get('/health', (req, res) => {
   const status = getBotStatus();
   res.status(200).json({ ok: true, connected: status.connected });
 });
 
 // Render gibi ortamlarda PANEL_PASSWORD tanımlıysa paneli ve API'yi şifreyle koru
-app.use((req, res, next) => {
+function panelAuth(req, res, next) {
   const panelPass = process.env.PANEL_PASSWORD;
   if (!panelPass) return next();
 
@@ -53,9 +57,10 @@ app.use((req, res, next) => {
 
   res.setHeader('WWW-Authenticate', 'Basic realm="Yayinda Bot Kontrol Paneli"');
   return res.status(401).send('Kontrol paneline erişim için şifre gerekiyor.');
-});
+}
 
-app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use('/api', panelAuth);
+app.use('/panel', panelAuth, express.static(path.join(__dirname, '..', 'public')));
 
 app.get('/api/status', (req, res) => {
   const cfg = loadConfig();
@@ -221,7 +226,7 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, async () => {
-  console.log(`🌐 Kontrol Paneli çalışıyor: http://localhost:${PORT}`);
+  console.log(`🌐 Kontrol Paneli çalışıyor: http://localhost:${PORT}/panel`);
   const cfg = loadConfig();
   if (cfg.token) {
     const res = await startBot(cfg.token);

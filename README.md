@@ -27,5 +27,5 @@ Discord profilinde **mor "Yayında" (Streaming)** simgesi görünen, profil foto
    - `PANEL_PASSWORD`: Kontrol paneline başkalarının girmemesi için belirleyeceğin şifre
    - `STREAM_TITLE`: Profilde görünecek yazı (ör. `Tokyo MANJI GANG | discord.gg/sunucun`)
    - `VOICE_CHANNEL_ID`: Botun 7/24 duracağı ses kanalının ID'si
-4. Render'ın verdiği linkin sonuna `/health` ekleyip (ör. `https://botun.onrender.com/health`) uptime botuna verebilirsin; `/health` şifre istemez ve botun uyanık kalmasını sağlar.
+4. Render'ın verdiği ana linki (ör. `https://botun.onrender.com`) doğrudan uptime botuna verebilirsin; ana sayfada `Bot 7/24 çalışıyor!` yazar. Kontrol paneline ise `/panel` üzerinden (`https://botun.onrender.com/panel`) şifrenle girebilirsin.
 

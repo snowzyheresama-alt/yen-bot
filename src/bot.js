@@ -216,7 +216,7 @@ async function startBot(token) {
       resolve({ ok: false, error: lastError });
     }, 15000);
 
-    newClient.once('ready', async () => {
+    newClient.once('clientReady', async () => {
       clearTimeout(timeout);
       client = newClient;
       const cfg = loadConfig();
