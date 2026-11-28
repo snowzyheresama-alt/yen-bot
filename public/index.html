@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yayında Bot — Kontrol Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <span class="purple-dot-lg"></span>
+        <div>
+          <h1>Yayında Bot Kontrol Paneli</h1>
+          <p>Mor yayında simgesi, profil fotoğrafı ve yayın widget'ını kolayca yönet</p>
+        </div>
+      </div>
+      <div id="connectionBadge" class="badge offline">Bağlı Değil</div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Canlı Profil Önizlemesi -->
+    <section class="card profile-preview-card">
+      <div class="profile-banner" id="previewBanner"></div>
+      <div class="profile-body">
+        <div class="avatar-wrapper">
+          <img id="previewAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Bot Avatar" />
+          <span class="streaming-dot" title="Mor Yayında Simgesi"></span>
+        </div>
+        <div class="profile-info">
+          <h2 id="previewName">Bot Bağlanmadı</h2>
+          <div class="streaming-status">
+            <span class="streaming-pill">YAYINDA</span>
+            <span id="previewStreamTitle">Yayındayım! 🔥</span>
+          </div>
+          <a id="previewStreamUrl" href="#" target="_blank" rel="noopener" class="stream-link">https://www.twitch.tv/discord</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Bot Bağlantısı & Mor Yayında Ayarları -->
+      <section class="card">
+        <h3>1. Bot Bağlantısı & Mor Yayında</h3>
+        <div class="form-group">
+          <label for="botToken">Discord Bot Token</label>
+          <div class="row">
+            <input type="password" id="botToken" placeholder="Bot tokenini buraya yapıştır..." />
+            <button id="btnConnect" class="btn btn-primary">Bağlan</button>
+          </div>
+          <small class="hint" id="tokenHint">Token kaydedilmemiş.</small>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label for="streamTitle">Profilde Görünecek Yazı (Sunucu Linki veya Başlık)</label>
+          <input type="text" id="streamTitle" placeholder="Örn: discord.gg/sunucun" maxlength="128" />
+          <small class="hint">Discord sunucu linkini buraya yazabilirsin; mor simgenin yanında bu yazı görünür.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="streamUrl">Mor Simge İçin Arka Plan Linki (Twitch / YouTube)</label>
+          <input type="url" id="streamUrl" placeholder="https://www.twitch.tv/discord" />
+          <small class="hint">Discord, mor yayında simgesini yalnızca Twitch/YouTube URL'si varken gösterir (discord.gg kabul etmez). Varsayılan olarak kalabilir.</small>
+        </div>
+
+        <button id="btnSaveStream" class="btn btn-purple full-width">🟣 Mor Yayında Durumunu Güncelle</button>
+      </section>
+
+      <!-- Profil Fotoğrafı & Banner -->
+      <section class="card">
+        <h3>2. Profil Fotoğrafı & Banner</h3>
+
+        <div class="form-group">
+          <label>Profil Fotoğrafı (Avatar) Yükle</label>
+          <input type="file" id="avatarFile" accept="image/*" />
+          <input type="url" id="avatarUrl" placeholder="veya resim URL'si yapıştır..." class="mt-8" />
+          <button id="btnUpdateAvatar" class="btn btn-primary full-width mt-8">🖼️ Profil Fotoğrafını Güncelle</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label>Profil Banner Fotoğrafı (İsteğe Bağlı)</label>
+          <input type="file" id="bannerFile" accept="image/*" />
+          <input type="url" id="bannerUrl" placeholder="veya banner URL'si yapıştır..." class="mt-8" />
+          <button id="btnUpdateBanner" class="btn btn-secondary full-width mt-8">🎨 Banner'ı Güncelle</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 7/24 Seste Durma Sistemi -->
+    <section class="card mt-20">
+      <div class="voice-header">
+        <h3>4. 7/24 Seste Durma Sistemi</h3>
+        <span id="voiceStatusBadge" class="badge offline">Seste Değil</span>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="form-group">
+            <label for="voiceChannel">Hedef Ses Kanalı</label>
+            <select id="voiceChannel">
+              <option value="">Önce botu bağlayın...</option>
+            </select>
+          </div>
+          <div class="row checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="voiceMute" checked />
+              Mikrofonu Kapat (Sustur)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="voiceDeaf" checked />
+              Kulaklığı Kapat (Sağırlaştır)
+            </label>
+          </div>
+        </div>
+        <div class="voice-actions">
+          <button id="btnJoinVoice" class="btn btn-purple full-width">🔊 Sese Gir (7/24 Aktif Et)</button>
+          <button id="btnLeaveVoice" class="btn btn-secondary full-width mt-8">🔇 Sesten Çık</button>
+          <small class="hint mt-8">Bot yeniden başlasa veya bağlantı kopsa bile otomatik olarak bu ses kanalına tekrar girer.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yayın Widget'ı (Embed Kartı) -->
+    <section class="card mt-20">
+      <h3>3. Yayın Widget'ı (Embed Kartı) Ayarla & Gönder</h3>
+      <div class="grid">
+        <div>
+          <div class="form-group">
+            <label for="widgetChannel">Hedef Kanal</label>
+            <select id="widgetChannel">
+              <option value="">Önce botu bağlayın...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="widgetTitle">Widget Başlığı</label>
+            <input type="text" id="widgetTitle" placeholder="🔴 Canlı Yayın Başladı!" />
+          </div>
+
+          <div class="form-group">
+            <label for="widgetDesc">Widget Açıklaması</label>
+            <textarea id="widgetDesc" rows="3" placeholder="Hemen yayına katıl ve sohbete dahil ol!"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="form-group flex-1">
+              <label for="widgetColor">Kart Rengi</label>
+              <input type="color" id="widgetColor" value="#9146FF" />
+            </div>
+            <div class="form-group flex-2">
+              <label for="widgetFooter">Alt Bilgi (Footer)</label>
+              <input type="text" id="widgetFooter" placeholder="Yayında Bot" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Widget Fotoğrafı (Büyük Görsel)</label>
+            <input type="file" id="widgetImageFile" accept="image/*" />
+            <input type="url" id="widgetImageUrl" placeholder="veya büyük görsel URL'si..." class="mt-8" />
+          </div>
+
+          <div class="form-group">
+            <label for="widgetThumbUrl">Küçük Sağ Üst Fotoğraf (Thumbnail URL)</label>
+            <input type="url" id="widgetThumbUrl" placeholder="https://..." />
+          </div>
+
+          <div class="row">
+            <div class="form-group flex-1">
+              <label for="widgetBtnText">Buton Yazısı</label>
+              <input type="text" id="widgetBtnText" placeholder="Yayını İzle" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="widgetBtnUrl">Buton Linki (Discord Sunucu Linki vb.)</label>
+              <input type="url" id="widgetBtnUrl" placeholder="https://discord.gg/sunucun" />
+            </div>
+          </div>
+
+          <div class="row mt-8">
+            <button id="btnSaveWidget" class="btn btn-secondary flex-1">💾 Ayarları Kaydet</button>
+            <button id="btnSendWidget" class="btn btn-purple flex-2">🚀 Widget'ı Kanala Gönder</button>
+          </div>
+        </div>
+
+        <!-- Canlı Widget Önizlemesi -->
+        <div class="widget-preview-area">
+          <label>Canlı Discord Widget Önizlemesi</label>
+          <div class="discord-embed" id="embedPreview">
+            <div class="embed-content">
+              <div class="embed-main">
+                <div class="embed-title" id="epTitle">🔴 Canlı Yayın Başladı!</div>
+                <div class="embed-desc" id="epDesc">Hemen yayına katıl ve sohbete dahil ol!</div>
+              </div>
+              <img id="epThumb" class="embed-thumb hidden" alt="Thumbnail" />
+            </div>
+            <img id="epImage" class="embed-image hidden" alt="Widget Görseli" />
+            <div class="embed-footer" id="epFooter">Yayında Bot</div>
+          </div>
+          <div id="epButtonWrap" class="mt-8">
+            <span class="discord-link-btn" id="epButton">Yayını İzle ↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

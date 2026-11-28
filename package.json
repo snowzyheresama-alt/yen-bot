@@ -1,0 +1,16 @@
+{
+  "name": "yayinda-bot",
+  "version": "1.0.0",
+  "description": "Mor yayinda simgeli Discord botu ve web kontrol paneli",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
