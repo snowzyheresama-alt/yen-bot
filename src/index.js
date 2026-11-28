@@ -225,6 +225,10 @@ app.use((err, req, res, next) => {
   res.status(400).json({ ok: false, error: err.message || 'Beklenmeyen bir hata oluştu.' });
 });
 
+process.on('unhandledRejection', (err) => {
+  console.error('[UnhandledRejection]', err?.message || err);
+});
+
 app.listen(PORT, async () => {
   console.log(`🌐 Kontrol Paneli çalışıyor: http://localhost:${PORT}/panel`);
   const cfg = loadConfig();

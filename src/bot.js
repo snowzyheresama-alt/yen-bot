@@ -311,6 +311,11 @@ async function joinVoice247(channelId, selfMute = true, selfDeaf = true) {
 
   currentVoiceChannelName = `${channel.guild.name} / 🔊 ${channel.name}`;
 
+  connection.on('error', (err) => {
+    console.warn('[Voice Error]', err.message);
+    currentVoiceChannelName = null;
+  });
+
   connection.on(VoiceConnectionStatus.Disconnected, async () => {
     try {
       await Promise.race([
